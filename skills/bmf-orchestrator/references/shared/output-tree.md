@@ -47,9 +47,11 @@ deterministic tools consume.
 │
 ├── 07-backlog/
 │   ├── program.md
-│   ├── epics/    EPIC-xxx.md      # one file per epic (stories/tasks embedded or split
-│   ├── stories/                   #  per-file when large)
-│   └── tasks/
+│   ├── epics/    EPIC-xxx.md      # one file per epic (epic summary + story list)
+│   └── stories/  STORY-xxx.yyy.md # one file per story; tasks are checklists INSIDE the
+│                                  # story file (BMad convention) — no separate task files.
+│                                  # Task-level detail is mirrored to .model/backlog.json
+│                                  # because the scheduler needs task granularity.
 │
 ├── 08-planning/
 │   ├── team-capacity.yaml

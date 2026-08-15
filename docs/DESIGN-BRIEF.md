@@ -128,7 +128,8 @@ Invariants:
 - Two scheduling modes: unlimited-capacity (theoretical dependency critical path) and
   resource-constrained (realistic schedule).
 - Dependency types: HARD, SOFT, ORDERING, TECHNICAL, DATA, BUSINESS, ENVIRONMENT, RELEASE,
-  MILESTONE. Only hard-blocking types constrain the schedule; PREFERRED_ORDER does not.
+  MILESTONE, DECISION (an undecided Decision Register entry blocks its dependents). Only
+  hard-blocking types constrain the schedule; PREFERRED_ORDER does not.
 - Validator detects: cycles, backward deps, missing deps, epic split across waves, resource
   over-allocation, false epic/story barriers, avoidable serialization (independent work
   serialized), idle-resource-while-ready-work-exists, critical-path inconsistencies.
@@ -236,7 +237,7 @@ bmad-bmf/
     │   └── references/
     │       ├── shared/                     # artifact-protocol.md, epistemics.md,
     │       │                               # guardrails.md, output-tree.md  (SSOT, referenced by all)
-    │       ├── schemas/                    # 16 JSON Schemas
+    │       ├── schemas/                    # 12 JSON Schemas
     │       ├── state-machine.md · gates.md · delegation.md
     ├── bmf-recon/                          # workflow: recon; references/analysts/*.md (8 briefs)
     ├── bmf-characterize/
@@ -267,7 +268,9 @@ Configured root (default `{project-root}/.migration/`):
 ├── artifacts/                    # canonical artifact files (multiple artifacts per file)
 ├── 01-current-state/  02-capabilities/  03-target/   # options + selected-decisions
 ├── 04-migration/                 # boundaries, dependency-graph, risks, rollback
-├── 07-backlog/                   # epics/ stories/ tasks/ (md + json)
+├── 07-backlog/                   # epics/ + stories/ — tasks are checklists inside story
+│                                 # files (BMad convention); task granularity lives in
+│                                 # .model/backlog.json for the scheduler
 ├── 08-planning/                  # scenarios/, waves/, gantt/ (*.mmd), schedule.json
 ├── decisions/  unknowns/  gates/
 ├── reports/                      # executive-summary.md, migration-plan.md, testing-strategy.md

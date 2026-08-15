@@ -88,7 +88,8 @@ not evidence.
 ## 8. Gate integrity
 
 - No phase transition without its gate artifact; FAIL blocks; CONCERNS requires explicit
-  orchestrator acknowledgment recorded in the gate artifact.
+  **human** acknowledgment, recorded in the gate artifact (`concerns_acknowledged_by`) —
+  never an autonomous orchestrator decision.
 - Milestones are transactional barriers (see `artifact-protocol.md` §6 rule 11); no agent may
   "helpfully" start next-wave work before the milestone CLOSEs — wave ordering is a program
   control, not a suggestion, even when no functional dependency exists.
