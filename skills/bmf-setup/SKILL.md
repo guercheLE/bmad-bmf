@@ -18,7 +18,7 @@ config prompts, and defaults come from `skills/module.yaml` in the BMF source re
    BMF skills prefer over `config.yaml` when both define the same key.
 3. Registers BMF's menu-help rows into `{project-root}/_bmad/module-help.csv`.
 4. On first setup only, scaffolds the empty BMF output-tree skeleton (per
-   `{project-root}/_bmad/bmf/bmf-orchestrator/references/shared/output-tree.md`) under the
+   `{bmf-skills-root}/bmf-orchestrator/references/shared/output-tree.md`) under the
    configured `bmf_output_folder` — directories and empty placeholder files only; no phase
    content, no gates, no manifest state beyond a fresh `manifest.json`.
 
@@ -29,8 +29,10 @@ are still strictly config- and scaffold-only.
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Resolve the module manifest.** Locate `module.yaml` and `module-help.csv` by checking, in
-   order: (a) `{project-root}/_bmad/bmf/module.yaml` / `module-help.csv` (module root, if a
+   order: (a) `{bmf-skills-root}/module.yaml` / `module-help.csv` (module root, if a
    prior partial install placed them there), (b) `<this-skill-dir>/../module.yaml` /
    `../module-help.csv` (sibling location when running from the BMF source repo), (c) the
    inlined defaults in **Config Prompts** and **Help Rows** below, which mirror the source files
@@ -39,9 +41,9 @@ are still strictly config- and scaffold-only.
 2. **Check existing state** (no phase gate applies — this skill runs `anytime`, precondition-free
    per `module-help.csv`). Read `{project-root}/_bmad/config.yaml` if present: a `bmf:` section
    already existing means this is an **update**; absent means a **fresh install**. Also check
-   `{project-root}/_bmad/bmf/config.yaml` (legacy per-module path) — if present, its values seed
+   `{bmf-skills-root}/config.yaml` (legacy per-module path) — if present, its values seed
    defaults (see Default Priority) and it is deleted after a successful merge, same for
-   `{project-root}/_bmad/bmf/module-help.csv`.
+   `{bmf-skills-root}/module-help.csv`.
 3. **Detect intent and route.** Args: `-H`/`--headless` (use defaults for anything not given
    inline) and free-text inline values (e.g. "target framework net8.0, max parallel epics 6").
    If either is present, skip interactive prompting and go straight to **Write Files**, still
@@ -98,8 +100,8 @@ fresh ones, so stale keys/rows never persist across re-runs.
    row if absent). Remove every row whose `module` column equals
    `BMF Brownfield Modernization Framework`, then append the fresh rows from the resolved
    `module-help.csv` (all rows, including the `_meta` row).
-4. **Legacy cleanup**: if `{project-root}/_bmad/bmf/config.yaml` or
-   `{project-root}/_bmad/bmf/module-help.csv` were read as legacy fallback in step On-Activation
+4. **Legacy cleanup**: if `{bmf-skills-root}/config.yaml` or
+   `{bmf-skills-root}/module-help.csv` were read as legacy fallback in step On-Activation
    #2, delete them now that their values are merged. Never touch other modules' `_bmad/<code>/`
    directories.
 

@@ -41,7 +41,7 @@ is the single writer (concurrency rule 2, append-oriented bias).
   during recon) and proposes 2–4 realistic options (e.g. keep server-rendered pages behind the
   strangler boundary vs. Angular/React/Vue/Blazor SPA vs. incremental Razor Pages). Each option
   lists `pros`, `cons`, `constraints`, `evidence` per
-  `{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/decision.schema.json`. Compose one
+  `{bmf-skills-root}/bmf-orchestrator/references/schemas/decision.schema.json`. Compose one
   `DEC-FRONTEND-001` entry, `status: HUMAN_DECISION_REQUIRED`, `blocks` populated once
   `bmf-plan` identifies which epics need the decision (leave `blocks: []` here; `bmf-dependencies`
   fills it when wiring the DAG).
@@ -98,7 +98,7 @@ changing retry/at-least-once vs at-most-once delivery), in which case use
 
 Write `03-target/options.md` (human-readable synthesis of all three dimensions, one section
 each, tables as above) and one `decisions/DEC-*.md` file per Decision Register entry, each
-conforming to `{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/decision.schema.json`
+conforming to `{bmf-skills-root}/bmf-orchestrator/references/schemas/decision.schema.json`
 and registered as artifact type `decision`.
 Update `03-target/selected-decisions.md` only for entries already `DECIDED` (e.g. the
 pre-decided frontend case) — entries still `*_DECISION_REQUIRED` stay out of that file until

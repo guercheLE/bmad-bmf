@@ -26,8 +26,10 @@ read commands (guardrails.md §1). The only writable location is `{bmf_output_fo
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** Read `{project-root}/_bmad/config.yaml` and `.config.user.yaml` (root level
-   and `bmf` section); fall back to `{project-root}/_bmad/bmf/config.yaml`. Defaults:
+   and `bmf` section); fall back to `{bmf-skills-root}/config.yaml`. Defaults:
    `bmf_output_folder = {project-root}/.migration`. Missing config is not fatal — proceed with
    defaults.
 2. **Verify entry gate.**
@@ -85,7 +87,7 @@ Phase C — synthesis waits for its inputs (guardrails.md §5).
 
 Run `./references/synthesis.md`. It merges specialist artifacts into `01-current-state/*` and
 `.model/system.json`, evaluates the `RECON` gate against `gate.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/gate.schema.json`), and persists
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`), and persists
 it under `gates/`.
 
 ## Output

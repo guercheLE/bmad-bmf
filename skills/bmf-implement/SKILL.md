@@ -1,6 +1,6 @@
 ---
 name: bmf-implement
-description: Execute one migration wave — the migration dev loop that turns backlog tasks into working modern code validated against legacy behavior: characterize (confirm the fixture baseline is green) → implement → differential test vs legacy → review → validate parity → mark done via story checklist updates, with epic-level parallelism bounded by bmf_max_parallel_epics. The only BMF phase that modifies target-repository source code, and strictly scoped to the active wave's stories/tasks. Use when the user requests 'execute wave', 'run the dev loop', 'implement wave N', 'start implementation', 'WE', or when bmf-orchestrator routes into the per-wave IMPLEMENT state.
+description: "Execute one migration wave — the migration dev loop (characterize → implement → differential test vs legacy → review → validate parity → mark done via story checklists), with epic-level parallelism bounded by bmf_max_parallel_epics. The only BMF phase that modifies target-repository source code, strictly scoped to the active wave. Use when the user requests 'execute wave', 'run the dev loop', 'implement wave N', 'start implementation', 'WE', or when bmf-orchestrator routes into the per-wave IMPLEMENT state."
 ---
 
 # Wave Execution (IMPLEMENT)
@@ -27,15 +27,17 @@ Two reference layers, loaded only when the step needs them:
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** `{project-root}/_bmad/config.yaml` + `config.user.yaml` (root level, then
-   `bmf` section); fallback `{project-root}/_bmad/bmf/config.yaml`; defaults if both are absent:
+   `bmf` section); fallback `{bmf-skills-root}/config.yaml`; defaults if both are absent:
    `bmf_output_folder={project-root}/.migration`, `bmf_max_parallel_epics=4`,
    `bmf_target_framework=net10.0`, `bmf_database_strategy=preserve`.
 2. **Verify preconditions — do not open the wave without all three:**
    - `wave` arg is present (`module-help.csv` args `{wave: wave number}`) and resolves to a row
      in `.model/waves.json` (`wave.schema.json`). If missing, ask for it — never guess which wave.
    - That wave's `WAVE-<NN>-READINESS` gate (`gate.schema.json`, gate type `READINESS`, reused at
-     wave scope per `../bmf-orchestrator/references/state-machine.md` §2.11) exists under
+     wave scope per `{bmf-skills-root}/bmf-orchestrator/references/state-machine.md` §2.11) exists under
      `gates/` with `status: PASS` or acknowledged `CONCERNS`.
    - **Predecessor milestone is `CLOSED`** (defense in depth, not a rubber stamp): read the wave's
      `predecessor` field; if set, load that predecessor wave's `milestone` record
@@ -66,10 +68,10 @@ Run `references/dev-loop.md` for every task. Task claims happen via story checkl
 (tasks are checklists inside `07-backlog/stories/STORY-*.md` — BMad convention, never separate
 task files) mirrored to `.model/backlog.json`. Epic-level parallelism runs up to
 `bmf_max_parallel_epics` epics concurrently (`PARALLEL_SAFE` per
-`../bmf-orchestrator/references/delegation.md` §3); within an epic, tasks with no `depends_on`
+`{bmf-skills-root}/bmf-orchestrator/references/delegation.md` §3); within an epic, tasks with no `depends_on`
 edge between them also run concurrently. **When a behavioral difference is found, it is always
 classified** — intentional / accidental-but-depended-upon / definite-bug, via the register
-`bmf-characterize` built (`../bmf-characterize/references/strategy.md` §2) — and never silently
+`bmf-characterize` built (`{bmf-skills-root}/bmf-characterize/references/strategy.md` §2) — and never silently
 shipped as a changed behavior (`DESIGN-BRIEF.md` §2.6).
 
 ## Patterns
@@ -91,7 +93,7 @@ engine (`guardrails.md` §3).
 
 As each epic's tasks all reach `done`, evaluate an epic-scoped `EPIC-xxx-IMPLEMENTATION-*` gate;
 once every epic in `wave.epics` has PASSed/acknowledged-CONCERNS, roll up one
-`WAVE-NN-IMPLEMENTATION-*` gate (`gate.schema.json`) — the gate `../bmf-orchestrator/references/
+`WAVE-NN-IMPLEMENTATION-*` gate (`gate.schema.json`) — the gate `{bmf-skills-root}/bmf-orchestrator/references/
 state-machine.md` §2.12 transitions on:
 
 - **PASS**: every task `done`, every differential result is `PASS` or an approved change
@@ -119,4 +121,4 @@ GATE: IMPLEMENTATION <PASS|CONCERNS|FAIL>  (per epic, then wave rollup)
 On `PASS`/acknowledged `CONCERNS`, control returns to `bmf-orchestrator`, which routes to
 `bmf-validate` for this wave. `FAIL` blocks the transition (`guardrails.md` §8); `RECOVERY`
 typically `delegate`s back to `bmf-implement` for the specific failing task, never a whole-wave
-redo (`../bmf-orchestrator/references/state-machine.md` §2.12).
+redo (`{bmf-skills-root}/bmf-orchestrator/references/state-machine.md` §2.12).

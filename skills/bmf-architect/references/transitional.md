@@ -110,12 +110,12 @@ Write/update `03-target/architecture.md` (adapters, topology diagram, sequencing
 `03-target/principles.md` (hosts-trigger-use-cases, VSA-inside-Clean-Architecture, one-axis-of-
 change — stated once here as program principles, referenced elsewhere rather than repeated), and
 any new `artifacts/architecture/*` (adapter/topology artifacts, ADRs), each registered per
-`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/artifact-ref.schema.json` with
+`{bmf-skills-root}/bmf-orchestrator/references/schemas/artifact-ref.schema.json` with
 `producer.agent: migration-architect`, `producer.workflow:
 bmf-architect`, and `inputs` citing the boundary/capability/evidence artifacts they rest on.
 
 Then write one gate record to `gates/` conforming to
-`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/gate.schema.json`:
+`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`:
 
 - `gate: ARCHITECTURE`, `phase: planning`.
 - `status: PASS` — target + transitional architecture fully described; no adapter or topology

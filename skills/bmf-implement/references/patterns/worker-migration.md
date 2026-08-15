@@ -1,7 +1,7 @@
 # Pattern — Worker Migration (Windows Service → Modern Host)
 
 Implements the scheduling-ownership strangler mode
-(`../../../bmf-strategy/references/strangler.md` §1) for a workload already classified by
+(`{bmf-skills-root}/bmf-strategy/references/strangler.md` §1) for a workload already classified by
 `bmf-recon`'s Windows Service analyst (`workload_class`) and given candidate mechanisms by
 `bmf-architect`. This pattern implements the mechanism a `DEC-WORKER-*` decision selected, or the
 still-open option set if not yet decided — it never chooses the mechanism itself
@@ -32,7 +32,7 @@ job instances initially — deployed dark, provably not competing for ownership 
 Modern observes/executes against real or replayed trigger events while the ownership mechanism
 keeps execution rights with legacy; compare outputs via the harness
 (`../dev-loop.md` §3) using shadow mode's dual-read/single-write rule
-(`../../../bmf-characterize/references/differential.md` "Shadow mode"). Exit only when the
+(`{bmf-skills-root}/bmf-characterize/references/differential.md` "Shadow mode"). Exit only when the
 divergence rate is under the agreed threshold over the recorded observation window — measured,
 never asserted.
 

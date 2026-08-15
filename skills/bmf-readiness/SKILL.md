@@ -30,8 +30,10 @@ is `{bmf_output_folder}/…`.
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** Read `{project-root}/_bmad/config.yaml` and `config.user.yaml` (root level,
-   then `bmf` section); fallback `{project-root}/_bmad/bmf/config.yaml`. Defaults if missing:
+   then `bmf` section); fallback `{bmf-skills-root}/config.yaml`. Defaults if missing:
    `bmf_output_folder={project-root}/.migration`, `bmf_wave_milestones=mandatory`,
    `bmf_max_parallel_epics=4`.
 2. **Verify entry gate and detect mode:**

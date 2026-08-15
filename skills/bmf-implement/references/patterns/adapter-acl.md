@@ -2,7 +2,7 @@
 
 Bridges legacy and modern data/contract shapes during coexistence. Implements the adapter design
 `bmf-architect` already produced for this boundary
-(`../../../bmf-architect/references/transitional.md` §1) — this pattern never invents a new
+(`{bmf-skills-root}/bmf-architect/references/transitional.md` §1) — this pattern never invents a new
 translation shape, only builds the one already designed.
 
 ## 1. Where it lives

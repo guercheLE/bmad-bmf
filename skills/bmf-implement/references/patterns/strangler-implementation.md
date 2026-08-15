@@ -1,8 +1,8 @@
 # Pattern — Strangler Implementation (Routing / Ownership Introduction)
 
 Implements the `strangler_mode` already selected by `bmf-strategy`
-(`../../../bmf-strategy/references/strangler.md`) and the adapter already designed by
-`bmf-architect` (`../../../bmf-architect/references/transitional.md` §1) for this boundary. This
+(`{bmf-skills-root}/bmf-strategy/references/strangler.md`) and the adapter already designed by
+`bmf-architect` (`{bmf-skills-root}/bmf-architect/references/transitional.md` §1) for this boundary. This
 pattern never re-decides the mode or the adapter shape — it introduces the code that makes an
 already-designed seam real, and the loop's differential test (`../dev-loop.md` §3) verifies each
 step before the next one runs.
@@ -18,7 +18,7 @@ step before the next one runs.
 
 ## 2. Scheduling-ownership introduction (services)
 
-- Implement the ownership-claim mechanism (`../../../bmf-strategy/references/strangler.md` §3)
+- Implement the ownership-claim mechanism (`{bmf-skills-root}/bmf-strategy/references/strangler.md` §3)
   as its own task, completed and tested *before* any business job moves — this is the
   duplicate-execution prerequisite (`guardrails.md` §7).
 - New job registrations start claiming zero jobs (disabled); enable one job class at a time
@@ -35,7 +35,7 @@ duplicate business logic on both sides of that seam. Document translation respon
 
 - Never jump straight to 100% weight or full ownership without a differential-passing checkpoint
   per increment, and — for critical capabilities — a shadow/observe window
-  (`../../../bmf-characterize/references/differential.md` "Shadow mode").
+  (`{bmf-skills-root}/bmf-characterize/references/differential.md` "Shadow mode").
 - Progression state is versioned config, not a manual, undocumented production toggle.
 - Rollback (weight back to legacy / ownership claim revoked) must be exercised at least once
   before the capability leaves this wave (`guardrails.md` §7 — rollback verified for DoD).

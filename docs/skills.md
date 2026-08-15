@@ -3,7 +3,7 @@
 Fifteen installable skills implement the BMF lifecycle (see
 [DESIGN-BRIEF.md §12](DESIGN-BRIEF.md) for the module tree and
 [MODULE-SPECIFICATION.md §13](MODULE-SPECIFICATION.md)). The BMad v6 installer copies only
-`skills/` subdirectories that contain a `SKILL.md`, to `{project-root}/_bmad/bmf/<skill>/` — so
+`skills/` subdirectories that contain a `SKILL.md`, to `{bmf-skills-root}/<skill>/` — so
 anything a skill needs at runtime (patterns, briefs, tool scripts) must live inside that skill's
 own directory. Shared single-source-of-truth material (artifact protocol, epistemics,
 guardrails, output tree, JSON Schemas, state machine, gates, delegation) lives once under

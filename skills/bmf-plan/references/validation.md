@@ -101,7 +101,7 @@ is sent back to the offending epic/story's generation step.
 
 ## 6. BACKLOG gate
 
-Evaluate against `gate.schema.json` (`{project-root}/_bmad/bmf/bmf-orchestrator/references/
+Evaluate against `gate.schema.json` (`{bmf-skills-root}/bmf-orchestrator/references/
 schemas/gate.schema.json`), `gate: BACKLOG`. `PASS` requires:
 
 - Every epic passed §2; every story/spike/enabler passed §3; task extraction (§4) completed with

@@ -127,7 +127,7 @@ job; do not attempt cycle detection or transitive closure here.
 `EVID-...` refs supporting the boundary's classification choices.
 
 Validate every object against `boundary.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/boundary.schema.json`) before
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/boundary.schema.json`) before
 registering.
 
 ## 4. Decision Register discipline

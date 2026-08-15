@@ -79,7 +79,7 @@ For each candidate capability, populate `capability.schema.json`:
   scope.
 
 Validate every object against `capability.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/capability.schema.json`) before
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/capability.schema.json`) before
 registering; a schema violation is re-derived, never silently patched by dropping the offending
 field.
 
@@ -117,7 +117,7 @@ only; it does not compute the full DAG (that is the DEPENDENCY phase's job).
 ## 7. STRATEGY gate
 
 Evaluate against `gate.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/gate.schema.json`), `gate: STRATEGY`.
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`), `gate: STRATEGY`.
 
 PASS requires:
 

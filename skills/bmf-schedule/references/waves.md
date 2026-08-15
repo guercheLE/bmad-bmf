@@ -2,7 +2,7 @@
 
 Groups validated epics from `.model/backlog.json` into sequential migration waves and defines
 each wave's milestone, conforming to `wave.schema.json` and `milestone.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/`). This step produces the
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/`). This step produces the
 **input** the deterministic tool consumes (`.model/waves.json`) — it does not compute any date;
 that is `./scheduling.md`'s job.
 

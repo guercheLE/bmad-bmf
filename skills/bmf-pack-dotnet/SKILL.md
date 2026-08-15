@@ -30,8 +30,10 @@ Four references, loaded only for the step at hand:
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** Read `{project-root}/_bmad/config.yaml` and `config.user.yaml` (root level
-   and `bmf` section); fall back to `{project-root}/_bmad/bmf/config.yaml`; sensible defaults if
+   and `bmf` section); fall back to `{bmf-skills-root}/config.yaml`; sensible defaults if
    missing (`bmf_target_framework` default `net10.0` — DESIGN-BRIEF §14). This pack's mapping
    and mechanism tables treat `bmf_target_framework` as the modern-side default; a caller may
    override it per capability.

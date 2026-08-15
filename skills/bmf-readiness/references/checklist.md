@@ -2,7 +2,7 @@
 
 One checklist, two scopes. §1–§2 apply to both modes; §3 is PROGRAM-only; §4 is PER-WAVE-only;
 §5 is the shared evaluation/registration procedure both modes finish with. Pass criteria mirror
-`../../bmf-orchestrator/references/gates.md` §9 — this file adds the evidence sources, the
+`{bmf-skills-root}/bmf-orchestrator/references/gates.md` §9 — this file adds the evidence sources, the
 blocking/non-blocking split, and the write procedure; it does not restate the gate's intent.
 
 ## 1. Context manifest (per mode)
@@ -45,7 +45,7 @@ Resolve nothing eagerly beyond these slices (`artifact-protocol.md` §5).
 
 Each item below states: what it verifies, its evidence source, and whether a failure is
 **BLOCKING** (forces `FAIL`) or **NON-BLOCKING** (forces `CONCERNS`, with a named acknowledgment
-owner per `../../bmf-orchestrator/references/gates.md` §9: "wave/delivery lead").
+owner per `{bmf-skills-root}/bmf-orchestrator/references/gates.md` §9: "wave/delivery lead").
 
 ### 2.1 Foundation-first ordering — BLOCKING
 Every epic with `foundation: true` in `.model/backlog.json` is assigned `wave: W0` in
@@ -90,7 +90,7 @@ gate `DESIGN-BRIEF.md` §6 requires before any story executes.
 For every in-scope boundary matching the observability trigger
 (`strangler_mode: capability|scheduling-ownership`, or `migration_mode: shadow-then-switch` —
 comparison needs correlation IDs), an Observability foundation epic
-(`../../bmf-plan/references/epics.md` §3 trigger table) exists and is scheduled at or before the
+(`{bmf-skills-root}/bmf-plan/references/epics.md` §3 trigger table) exists and is scheduled at or before the
 triggering epic's wave. No triggering boundary in scope with no matching foundation epic anywhere
 in `.model/backlog.json` is BLOCKING. If no in-scope boundary triggers the requirement, record
 `NON-BLOCKING: not applicable` — do not fabricate an epic to satisfy this check.
@@ -98,7 +98,7 @@ in `.model/backlog.json` is BLOCKING. If no in-scope boundary triggers the requi
 ### 2.7 Duplicate-execution protection — BLOCKING
 Every in-scope boundary with `strangler_mode: scheduling-ownership|capability` and a
 non-interactive entry point has its idempotency/job-claim/lock prerequisite (recorded in the
-boundary's `prerequisites[]`, `../../bmf-strategy/references/boundaries.md` §3) satisfied by a
+boundary's `prerequisites[]`, `{bmf-skills-root}/bmf-strategy/references/boundaries.md` §3) satisfied by a
 foundation epic/task at `status: done` (or, PER-WAVE mode only, `ready` and scheduled to complete
 before this wave's implementation of that boundary starts). This is a mandatory prerequisite
 before a modern implementation shares a workload with legacy (`guardrails.md` §7) — never waived.

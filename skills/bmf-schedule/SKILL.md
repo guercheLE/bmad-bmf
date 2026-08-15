@@ -33,8 +33,10 @@ already produced by `bmf-dependencies`, never the repository.
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config**: `{project-root}/_bmad/config.yaml` + `config.user.yaml` (root level, then
-   `bmf` section); fallback `{project-root}/_bmad/bmf/config.yaml`. Defaults if missing:
+   `bmf` section); fallback `{bmf-skills-root}/config.yaml`. Defaults if missing:
    `bmf_output_folder={project-root}/.migration`, `bmf_wave_milestones=mandatory`,
    `bmf_max_parallel_epics=4`.
 2. **Verify entry gate and preconditions**: read `{bmf_output_folder}/gates/` and

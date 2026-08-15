@@ -32,7 +32,7 @@ re-implement business rules.
 Route this capability's paths through the routing adapter (`strangler-implementation.md` §1)
 starting at 0% weight; increase only after the extracted logic's differential test passes and,
 for critical capabilities, after a shadow/observe window
-(`../../../bmf-characterize/references/differential.md`). Fallback to the legacy WebForms page on
+(`{bmf-skills-root}/bmf-characterize/references/differential.md`). Fallback to the legacy WebForms page on
 a modern-endpoint error is explicit and tested, never assumed.
 
 ## 4. Consult

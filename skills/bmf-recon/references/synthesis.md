@@ -48,7 +48,7 @@ gate `status: FAIL`, reported to the user before anything else in this section.
 ## 5. Evaluate the RECON gate
 
 Produce one gate artifact conforming to `gate.schema.json`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/gate.schema.json`), written to
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`), written to
 `{bmf_output_folder}/gates/RECON-<seq>.json` (new file per evaluation — append-oriented bias,
 concurrency rule 2):
 

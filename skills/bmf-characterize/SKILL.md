@@ -27,8 +27,10 @@ Three sub-steps, each documented in its own reference file, followed by synthesi
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config**: `{project-root}/_bmad/config.yaml` + `config.user.yaml` (root level and the
-   `bmf` section); fallback `{project-root}/_bmad/bmf/config.yaml`; sensible defaults from
+   `bmf` section); fallback `{bmf-skills-root}/config.yaml`; sensible defaults from
    `module.yaml` if both are absent (`bmf_output_folder` = `{project-root}/.migration`,
    `bmf_target_framework` = `net10.0`, `bmf_database_strategy` = `preserve`).
 2. **Verify entry gate/preconditions**: read `{bmf_output_folder}/manifest.json` and
@@ -64,7 +66,7 @@ store**. Every delegate returns the structured findings block (`artifact-protoco
 After the three steps complete, synthesize into `reports/testing-strategy.md` (human-readable:
 target register summary, classification counts, fixture/observation conventions, infra plan,
 harness + shadow-mode design) and evaluate the **CHARACTERIZATION** gate
-(`../bmf-orchestrator/references/schemas/gate.schema.json`):
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`):
 
 - **PASS**: every characterization-target category evaluated (even if some are explicitly
   deferred with rationale), behavior classification register complete for selected targets,

@@ -17,7 +17,7 @@ before.
 
 One Markdown file per ADR under `artifacts/architecture/adr-<seq>-<slug>.md`, registered as
 artifact type `architecture-decision`
-(`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/artifact-ref.schema.json`). Fields:
+(`{bmf-skills-root}/bmf-orchestrator/references/schemas/artifact-ref.schema.json`). Fields:
 
 ```markdown
 # ADR-014: <short title, decision phrased as a statement>
@@ -70,7 +70,7 @@ not the architecture record.
 ```
 options.md synthesis
   → compose DEC-xxx per
-    {project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/decision.schema.json
+    {bmf-skills-root}/bmf-orchestrator/references/schemas/decision.schema.json
     (options[], recommendation, why, impact)
   → status: HUMAN_DECISION_REQUIRED | ARCHITECTURAL_DECISION_REQUIRED | BUSINESS_DECISION_REQUIRED
   → write decisions/DEC-xxx.md, register as artifact type "decision"

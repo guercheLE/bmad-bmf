@@ -1,7 +1,7 @@
 # Dependency Modeling
 
 Produces the working edge list that Validation (`./validation.md`) proves sound. Authoritative
-edge shape is `{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/dependency.schema.json`
+edge shape is `{bmf-skills-root}/bmf-orchestrator/references/schemas/dependency.schema.json`
 — this file explains how to elicit and classify edges against it; it does not restate the schema.
 
 ## 1. Inputs (context manifest, never the whole backlog)

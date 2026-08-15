@@ -52,7 +52,7 @@ capacity assumption implies for dates.
 Exact CLI (Node ≥ 18, zero dependencies — `tools/bmf-schedule.mjs` header comment):
 
 ```
-node {project-root}/_bmad/bmf/bmf-schedule/tools/bmf-schedule.mjs <model-dir> \
+node {bmf-skills-root}/bmf-schedule/tools/bmf-schedule.mjs <model-dir> \
   --mode <unlimited-capacity|resource-constrained> \
   --scenario <conservative|balanced|accelerated> \
   --start <YYYY-MM-DD> \

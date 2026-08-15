@@ -221,7 +221,11 @@ deterministic commands agents run today.
 
 The installer copies **subdirectories of `skills/` that contain `SKILL.md`**; everything a
 skill needs at runtime must live inside a skill directory. Installed path:
-`{project-root}/_bmad/bmf/<skill>/`.
+`{bmf-skills-root}/<skill>/`, where **`{bmf-skills-root}`** is the directory holding all
+`bmf-*` skills — `{project-root}/.claude/skills` in Claude Code installs (verified against
+installer behavior), `{project-root}/_bmad/bmf` in module-directory hosts, `skills/` in this
+repository. Every SKILL.md resolves this token in its On Activation section; cross-skill
+references are always written with it, never with host-specific absolute paths.
 
 ```
 bmad-bmf/
@@ -255,7 +259,7 @@ bmad-bmf/
 ```
 
 Cross-skill references use the installed path
-`{project-root}/_bmad/bmf/bmf-orchestrator/references/...`.
+`{bmf-skills-root}/bmf-orchestrator/references/...`.
 
 ## 13. Output tree produced on a target project
 

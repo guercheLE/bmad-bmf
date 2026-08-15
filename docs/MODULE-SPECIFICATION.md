@@ -45,7 +45,7 @@ sequencing, differential validation, cutover, and retirement. Installation follo
 conventions: `skills/module.yaml` + `module-help.csv`, skills as `SKILL.md` directories,
 discovery via `.claude-plugin/marketplace.json`, install via
 `npx bmad-method install --custom-source https://github.com/guerchele/bmad-bmf`.
-Installed location: `{project-root}/_bmad/bmf/`.
+Installed location: `{bmf-skills-root}/`.
 
 ## 4. Standalone Runtime Model
 
@@ -58,7 +58,7 @@ any agent runtime or a future standalone CLI (`bmad-migrate …`, out of scope f
 See [DESIGN-BRIEF.md §12](DESIGN-BRIEF.md). Fifteen skills under `skills/`; shared
 single-source-of-truth references live in `bmf-orchestrator/references/` (shared protocols,
 schemas, state machine) because the installer only copies skill directories. Cross-skill
-references use the installed path `{project-root}/_bmad/bmf/bmf-orchestrator/references/…`.
+references use the installed path `{bmf-skills-root}/bmf-orchestrator/references/…`.
 
 ## 6. Domain Model
 

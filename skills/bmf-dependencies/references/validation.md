@@ -26,7 +26,7 @@ invent the membership itself. Before running `--check`:
 ## 2. Run
 
 ```
-node {project-root}/_bmad/bmf/bmf-schedule/tools/bmf-schedule.mjs {bmf_output_folder}/.model --check
+node {bmf-skills-root}/bmf-schedule/tools/bmf-schedule.mjs {bmf_output_folder}/.model --check
 ```
 
 Exit codes: `0` = structurally valid (proceed to gate `PASS`/`CONCERNS`); `1` = validation errors
@@ -63,7 +63,7 @@ finding, formatted `[LEVEL] CODE: message`.
 ## 5. Gate
 
 Persist under `gates/` conforming to
-`{project-root}/_bmad/bmf/bmf-orchestrator/references/schemas/gate.schema.json`:
+`{bmf-skills-root}/bmf-orchestrator/references/schemas/gate.schema.json`:
 
 - `id`: e.g. `DEPENDENCY-GATE-01` (increment per re-evaluation).
 - `gate: DEPENDENCY`, `phase: DEPENDENCIES`.

@@ -28,9 +28,11 @@ Three entry intents, all handled by this one skill:
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** Read `{project-root}/_bmad/config.yaml` and `config.user.yaml`, checking
    root level first, then the `bmf:` section. Fallback to
-   `{project-root}/_bmad/bmf/config.yaml` if neither exists. Keys (defaults from `module.yaml`):
+   `{bmf-skills-root}/config.yaml` if neither exists. Keys (defaults from `module.yaml`):
    `bmf_output_folder` (default `{project-root}/.migration`), `bmf_target_framework`
    (`net10.0`), `bmf_frontend_strategy` (`user-choice`), `bmf_database_strategy` (`preserve`),
    `bmf_wave_milestones` (`mandatory`), `bmf_max_parallel_epics` (`4`). Missing config is not

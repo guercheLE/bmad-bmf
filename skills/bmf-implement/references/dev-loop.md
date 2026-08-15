@@ -2,9 +2,9 @@
 
 The per-task loop `bmf-implement` runs for every task in the active wave's epics. It **executes**
 designs already produced upstream — the differential harness
-(`../../bmf-characterize/references/differential.md`), the classification register
-(`../../bmf-characterize/references/strategy.md` §2), boundaries and adapters
-(`../../bmf-strategy/references/strangler.md`, `../../bmf-architect/references/transitional.md`)
+(`{bmf-skills-root}/bmf-characterize/references/differential.md`), the classification register
+(`{bmf-skills-root}/bmf-characterize/references/strategy.md` §2), boundaries and adapters
+(`{bmf-skills-root}/bmf-strategy/references/strangler.md`, `{bmf-skills-root}/bmf-architect/references/transitional.md`)
 — it never re-derives them.
 
 ## 0. Claim the task
@@ -22,7 +22,7 @@ designs already produced upstream — the differential harness
   reload/rebase/retry (concurrency rule 5).
 - If this task's boundary is `strangler_mode: scheduling-ownership` or `capability` sharing a
   workload with legacy, confirm the duplicate-execution prerequisites
-  (`../../bmf-strategy/references/strangler.md` §3) already hold, or that this task is exactly
+  (`{bmf-skills-root}/bmf-strategy/references/strangler.md` §3) already hold, or that this task is exactly
   the one establishing them — never let a shared workload go live without them
   (`guardrails.md` §7).
 
@@ -68,7 +68,7 @@ reviewer never silently fixes them itself.
 ## 5. Validate parity — classify every divergence
 
 Any `DIVERGENT`/`ERROR` result is a finding, never an automatic verdict — classify it via
-`../../bmf-characterize/references/differential.md` "Divergence handling":
+`{bmf-skills-root}/bmf-characterize/references/differential.md` "Divergence handling":
 
 - Matches an approved change (`DEC-CHAR-*` `DECIDED`, fix option) → `PASS` with a change-note,
   not a regression.
@@ -92,7 +92,7 @@ Parity is reached only when every scenario for this task is `PASS` or an approve
 ## Epic-level parallelism
 
 Tasks within one epic with no `depends_on` edge between them run `PARALLEL_SAFE`
-(`../../bmf-orchestrator/references/delegation.md` §3); across epics, up to
+(`{bmf-skills-root}/bmf-orchestrator/references/delegation.md` §3); across epics, up to
 `bmf_max_parallel_epics` epics run concurrently, each following this same loop independently.
 Foundation-first: if a wave mixes Enabler and business-epic tasks, `depends_on` — not assumed
 ordering — is what makes Enablers finish first. Section-level locks (§0) keep concurrent
@@ -103,7 +103,7 @@ checklist edits conflict-free; tasks in different stories/epics never contend.
 As an epic's tasks all reach `done`, evaluate its `EPIC-xxx-IMPLEMENTATION-*` gate against
 `SKILL.md`'s PASS/CONCERNS/FAIL criteria. Once every epic in `wave.epics` has PASSed or an
 acknowledged `CONCERNS`, roll up one `WAVE-NN-IMPLEMENTATION-*` gate (same criteria, aggregated
-across epics) — this is the gate `../../bmf-orchestrator/references/state-machine.md` §2.12
+across epics) — this is the gate `{bmf-skills-root}/bmf-orchestrator/references/state-machine.md` §2.12
 transitions on.
 
 ## Output

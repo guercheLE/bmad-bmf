@@ -29,8 +29,10 @@ subagent it delegates to may only write under `{bmf_output_folder}`.
 
 ## On Activation
 
+Resolve `{bmf-skills-root}` first: the directory holding all `bmf-*` skills — `{project-root}/.claude/skills` (Claude Code installs), `{project-root}/_bmad/bmf` (module-directory hosts), or `skills/` in the source repository.
+
 1. **Load config.** Read `{project-root}/_bmad/config.yaml` and `config.user.yaml` (root level,
-   then `bmf` section); fallback `{project-root}/_bmad/bmf/config.yaml`. Defaults if missing:
+   then `bmf` section); fallback `{bmf-skills-root}/config.yaml`. Defaults if missing:
    `bmf_output_folder={project-root}/.migration`, `bmf_frontend_strategy=user-choice`,
    `bmf_database_strategy=preserve`, `bmf_target_framework=net10.0`.
 2. **Verify entry gate.** Confirm `{bmf_output_folder}/gates/` holds STRATEGY and BOUNDARY gate
