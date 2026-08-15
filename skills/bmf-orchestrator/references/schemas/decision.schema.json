@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/decision.schema.json",
+  "title": "BMF Decision Register Entry",
+  "description": "A decision BMF must not make silently (frontend, scheduler tech, database target, async semantics…). BMF supplies evaluated options and a recommendation; humans decide.",
+  "type": "object",
+  "required": ["id", "question", "status", "options"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^DEC-[A-Z]*-?[0-9]+$" },
+    "question": { "type": "string", "description": "e.g. 'Angular vs React?'" },
+    "status": {
+      "type": "string",
+      "enum": ["HUMAN_DECISION_REQUIRED", "ARCHITECTURAL_DECISION_REQUIRED", "BUSINESS_DECISION_REQUIRED", "DECIDED", "DEFERRED"]
+    },
+    "why": { "type": "string", "description": "Why BMF cannot legitimately decide this" },
+    "impact": { "type": "string", "description": "Impact on the migration, e.g. 'Low on backend migration'" },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "pros": { "type": "array", "items": { "type": "string" } },
+          "cons": { "type": "array", "items": { "type": "string" } },
+          "constraints": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "recommendation": { "type": "string", "description": "BMF's recommended option, with rationale" },
+    "blocks": { "type": "array", "items": { "type": "string" }, "description": "Backlog item IDs blocked until decided" },
+    "owner": { "type": "string" },
+    "decided_option": { "type": "string" },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "adr": { "type": "string", "description": "ADR id created when decided, e.g. ADR-014" }
+  },
+  "additionalProperties": false
+}

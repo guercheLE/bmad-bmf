@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/boundary.schema.json",
+  "title": "BMF Migration Boundary (Migration Slice)",
+  "description": "The migration unit for one capability: legacy footprint, target shape, strategy, and testing requirements.",
+  "type": "object",
+  "required": ["id", "capability", "legacy", "target", "strategy", "testing", "risk"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^BND-[0-9]+$" },
+    "capability": { "type": "string", "pattern": "^CAP-[0-9]+$" },
+    "legacy": {
+      "type": "object",
+      "properties": {
+        "entry_points": { "type": "array", "items": { "type": "string" } },
+        "services": { "type": "array", "items": { "type": "string" } },
+        "database": { "type": "array", "items": { "type": "string" } },
+        "integrations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "architecture": { "type": "string", "description": "e.g. vertical-slice" },
+        "host": { "type": "string", "description": "e.g. aspnet-core, worker — or DEC-xxx when undecided" },
+        "feature": { "type": "string", "description": "e.g. Customer/Register" }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["pattern", "strangler_mode"],
+      "properties": {
+        "pattern": { "type": "string", "enum": ["strangler", "extract-and-port", "rewrite", "retire"] },
+        "strangler_mode": { "type": "string", "enum": ["routing", "scheduling-ownership", "capability", "none"] },
+        "migration_mode": { "type": "string", "enum": ["shadow-then-switch", "direct-switch", "parallel-run"] }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "properties": {
+        "characterization": { "type": "string", "enum": ["required", "recommended", "not-applicable"] },
+        "differential": { "type": "string", "enum": ["required", "recommended", "not-applicable"] },
+        "contract": { "type": "string", "enum": ["required", "recommended", "not-applicable"] },
+        "testcontainers": { "type": "array", "items": { "type": "string" }, "description": "e.g. ['sqlserver','rabbitmq']" }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "score": { "type": "number", "description": "Algorithmic score per epistemics.md §5" },
+        "factors": { "type": "object", "additionalProperties": { "type": "number" } }
+      }
+    },
+    "prerequisites": { "type": "array", "items": { "type": "string" }, "description": "e.g. idempotency, gateway contract — or item IDs" },
+    "dependencies": { "type": "array", "items": { "type": "string" }, "description": "Other capability/boundary IDs" },
+    "evidence": { "type": "array", "items": { "type": "string", "pattern": "^EVID-[0-9]+$" } }
+  },
+  "additionalProperties": false
+}

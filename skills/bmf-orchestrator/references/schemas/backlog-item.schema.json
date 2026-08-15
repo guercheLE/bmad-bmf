@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/backlog-item.schema.json",
+  "title": "BMF Backlog Item (Epic / Story / Task / Spike / Enabler)",
+  "description": "Common shape for backlog items. Hierarchy: Program → Wave → Epic → Story → Task. Epics are atomic to one wave. sequence is human ordering; depends_on is machine semantics; dependency_rank is computed after the DAG is built.",
+  "type": "object",
+  "required": ["id", "kind", "title", "sequence"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(EPIC-[0-9]{3}|STORY-[0-9]{3}\\.[0-9]{3}|TASK-[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}|SPIKE-[0-9]+|ENABLER-[0-9]+)$"
+    },
+    "kind": { "type": "string", "enum": ["epic", "story", "task", "spike", "enabler"] },
+    "title": { "type": "string" },
+    "parent": { "type": "string", "description": "Parent item id (story→epic, task→story). Epics reference their wave via wave field." },
+    "wave": { "type": "string", "pattern": "^W[0-9]+$", "description": "Epics only: the single wave this epic belongs to (atomic)" },
+    "sequence": { "type": "integer", "minimum": 1, "description": "Human-readable ordering within the parent; never used as the dependency mechanism" },
+    "dependency_rank": { "type": "integer", "description": "Computed by the scheduler after DAG construction; read-only for agents" },
+    "capability": { "type": "string", "pattern": "^CAP-[0-9]+$" },
+    "boundary": { "type": "string", "pattern": "^BND-[0-9]+$" },
+    "foundation": { "type": "boolean", "default": false, "description": "true for shared/enterprise enablers that must precede business capabilities (foundation-first rule)" },
+    "lifecycle_stage": {
+      "type": "string",
+      "enum": ["discover", "characterize", "isolate", "implement", "verify", "shadow", "switch", "observe", "retire"],
+      "description": "Which per-capability migration lifecycle stage this item advances"
+    },
+    "description": { "type": "string" },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+    "depends_on": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of items this depends on; edges also recorded in dependency graph with types"
+    },
+    "duration": {
+      "type": "object",
+      "properties": {
+        "optimistic": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?d$" },
+        "likely": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?d$" },
+        "pessimistic": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?d$" }
+      },
+      "description": "Three-point estimate in working days; the scheduler computes dates"
+    },
+    "resources": { "type": "array", "items": { "type": "string" }, "description": "Required role types, e.g. backend-developer, qa-engineer" },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "parallelizable": { "type": "boolean", "default": true },
+    "rollback": { "type": "string", "description": "Rollback strategy (required for Ready stories)" },
+    "evidence": { "type": "array", "items": { "type": "string", "pattern": "^EVID-[0-9]+$" } },
+    "unknowns": { "type": "array", "items": { "type": "string", "pattern": "^UNKNOWN-[0-9]+$" } },
+    "status": { "type": "string", "enum": ["proposed", "ready", "in-progress", "done", "retired"], "default": "proposed" }
+  },
+  "additionalProperties": false
+}

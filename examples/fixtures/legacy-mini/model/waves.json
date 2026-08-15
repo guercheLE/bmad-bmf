@@ -1,0 +1,38 @@
+{
+  "waves": [
+    {
+      "id": "W0",
+      "sequence": 0,
+      "name": "Foundation",
+      "kind": "foundation",
+      "epics": ["EPIC-001", "EPIC-002"],
+      "milestone": "M0",
+      "entry_criteria": ["Repository analyzed", "Backlog approved"],
+      "exit_criteria": ["Test infrastructure operational", "Observability operational", "Strangler routing deployed"]
+    },
+    {
+      "id": "W1",
+      "sequence": 1,
+      "name": "Customer",
+      "kind": "capability",
+      "epics": ["EPIC-003", "EPIC-004"],
+      "predecessor": "W0",
+      "gate": "WAVE-00-MILESTONE",
+      "milestone": "M1",
+      "entry_criteria": ["M0 CLOSED"],
+      "exit_criteria": ["Customer capabilities validated in production", "Legacy customer paths disabled"]
+    },
+    {
+      "id": "W2",
+      "sequence": 2,
+      "name": "Orders",
+      "kind": "capability",
+      "epics": ["EPIC-005"],
+      "predecessor": "W1",
+      "gate": "WAVE-01-MILESTONE",
+      "milestone": "M2",
+      "entry_criteria": ["M1 CLOSED"],
+      "exit_criteria": ["Order processing validated", "Legacy order service retired"]
+    }
+  ]
+}

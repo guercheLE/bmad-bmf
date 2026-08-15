@@ -1,0 +1,45 @@
+code: bmf
+name: "BMF Brownfield Modernization Framework"
+description: "Analyze, plan, schedule, implement, and validate large brownfield modernization and migration programs. Behavioral preservation first. Initial reference specialization: .NET Framework to modern .NET."
+module_version: 0.1.0
+default_selected: false
+module_greeting: >
+  BMF installed. Start with the bmf-orchestrator skill to begin (or resume) a
+  brownfield modernization program: it walks the migration state machine from
+  reconnaissance through planning, scheduling, wave execution, and legacy
+  retirement, delegating to the specialized BMF skills phase by phase.
+
+  Re-run this setup at any time to reconfigure (or edit _bmad/config.yaml /
+  config.user.yaml directly).
+
+  Project home: https://github.com/guerchele/bmad-bmf
+
+bmf_output_folder:
+  prompt: "Where should BMF write migration artifacts (registry, backlog, schedule, reports)?"
+  default: "{project-root}/.migration"
+  result: "{project-root}/{value}"
+
+bmf_target_framework:
+  prompt: "Default modernization target framework/runtime (e.g. net10.0)? Technology Packs may refine this."
+  default: "net10.0"
+  result: "{value}"
+
+bmf_frontend_strategy:
+  prompt: "Frontend strategy: 'user-choice' (BMF presents evaluated options and records a Decision Register entry; humans decide) or a pre-decided framework name?"
+  default: "user-choice"
+  result: "{value}"
+
+bmf_database_strategy:
+  prompt: "Database strategy during migration: 'preserve' (keep engine/schema, validate behavior) or 'modernize' (evaluate targets as Decision Register options)?"
+  default: "preserve"
+  result: "{value}"
+
+bmf_wave_milestones:
+  prompt: "Wave milestones: 'mandatory' (waves are sequential, each ends in a milestone gate - recommended) or 'advisory'?"
+  default: "mandatory"
+  result: "{value}"
+
+bmf_max_parallel_epics:
+  prompt: "Maximum epics executed in parallel within a wave (resource guardrail for the scheduler)?"
+  default: "4"
+  result: "{value}"

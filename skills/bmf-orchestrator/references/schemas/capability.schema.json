@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/capability.schema.json",
+  "title": "BMF Business Capability",
+  "description": "A business capability discovered in the legacy system — the preferred migration unit.",
+  "type": "object",
+  "required": ["id", "name", "domain", "evidence"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^CAP-[0-9]+$" },
+    "name": { "type": "string", "description": "e.g. 'Customer Registration'" },
+    "domain": { "type": "string", "description": "e.g. 'Customer', 'Orders', 'Billing'" },
+    "kind": { "type": "string", "enum": ["business", "shared-enterprise"], "default": "business",
+      "description": "shared-enterprise capabilities (logging, telemetry, auth foundation…) must migrate in foundation waves before business capabilities" },
+    "entry_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["mechanism", "location"],
+        "properties": {
+          "mechanism": { "type": "string", "enum": ["http", "webforms-page", "wcf", "asmx", "windows-service", "scheduled", "queue", "file-watch", "other"] },
+          "location": { "type": "string" }
+        }
+      }
+    },
+    "workload_class": {
+      "type": "string",
+      "enum": ["interactive", "scheduled", "event-driven", "queue-driven", "polling", "long-running", "workflow", "startup-shutdown", "housekeeping"],
+      "description": "For non-interactive capabilities: drives candidate execution mechanisms (options, never a forced answer)"
+    },
+    "database_objects": { "type": "array", "items": { "type": "string" } },
+    "external_integrations": { "type": "array", "items": { "type": "string" } },
+    "business_criticality": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+    "existing_protection": {
+      "type": "string",
+      "description": "Current test protection, e.g. 'Unit + E2E', 'Integration', 'None'"
+    },
+    "evidence": { "type": "array", "items": { "type": "string", "pattern": "^EVID-[0-9]+$" }, "minItems": 1 },
+    "unknowns": { "type": "array", "items": { "type": "string", "pattern": "^UNKNOWN-[0-9]+$" } }
+  },
+  "additionalProperties": false
+}

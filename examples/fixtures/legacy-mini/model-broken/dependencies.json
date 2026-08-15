@@ -1,0 +1,7 @@
+{
+  "edges": [
+    { "from": "TASK-005.001.002", "to": "TASK-003.001.001", "type": "HARD", "reason": "BROKEN: W2 task blocks a W1 task (backward dependency across waves)." },
+    { "from": "TASK-001.001.002", "to": "TASK-001.001.001", "type": "HARD", "reason": "BROKEN: combined with the inline depends_on this creates a cycle 001↔002." },
+    { "from": "EPIC-001", "to": "EPIC-003", "type": "ENVIRONMENT", "reason": "Valid edge kept so only the injected defects fail." }
+  ]
+}

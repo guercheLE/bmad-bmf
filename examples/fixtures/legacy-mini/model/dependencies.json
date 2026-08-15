@@ -1,0 +1,9 @@
+{
+  "edges": [
+    { "from": "EPIC-001", "to": "EPIC-003", "type": "ENVIRONMENT", "reason": "Registration characterization needs the differential harness and Testcontainers." },
+    { "from": "EPIC-001", "to": "EPIC-004", "type": "ENVIRONMENT", "reason": "Search characterization needs the test infrastructure." },
+    { "from": "EPIC-002", "to": "EPIC-005", "type": "TECHNICAL", "reason": "Order worker must claim jobs through the idempotency/ownership store before sharing the workload with the legacy service." },
+    { "from": "TASK-003.002.002", "to": "TASK-005.001.001", "type": "HARD", "reason": "Order characterization reuses validated registration fixtures." },
+    { "from": "EPIC-003", "to": "EPIC-004", "type": "ORDERING", "semantics": "PREFERRED_ORDER", "reason": "Registration first is preferred but Search is independent." }
+  ]
+}

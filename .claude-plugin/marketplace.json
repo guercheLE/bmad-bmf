@@ -1,0 +1,50 @@
+{
+  "name": "bmad-bmf",
+  "owner": {
+    "name": "Luciano Evaristo Guerche (Gorše)"
+  },
+  "license": "GPL-3.0",
+  "homepage": "https://github.com/guerchele/bmad-bmf",
+  "repository": "https://github.com/guerchele/bmad-bmf",
+  "keywords": [
+    "bmad",
+    "brownfield",
+    "modernization",
+    "migration",
+    "legacy",
+    "strangler",
+    "dotnet",
+    "webforms",
+    "windows-services",
+    "characterization-testing",
+    "differential-testing"
+  ],
+  "plugins": [
+    {
+      "name": "bmf",
+      "source": "./",
+      "description": "BMF — Brownfield Modernization Framework. A BMad module that analyzes, plans, schedules, implements, and validates large brownfield modernization programs: legacy reconnaissance with evidence and provenance, characterization and differential testing, capability-level strangler migration, dependency-aware wave planning with milestone barriers, a deterministic scheduler (critical path + Mermaid Gantt), and legacy retirement. Initial reference Technology Pack: .NET Framework → modern .NET (WebForms, Windows Services, WCF, legacy SQL Server).",
+      "version": "0.1.0",
+      "author": {
+        "name": "Luciano Evaristo Guerche (Gorše)"
+      },
+      "skills": [
+        "./skills/bmf-setup",
+        "./skills/bmf-orchestrator",
+        "./skills/bmf-recon",
+        "./skills/bmf-characterize",
+        "./skills/bmf-strategy",
+        "./skills/bmf-architect",
+        "./skills/bmf-plan",
+        "./skills/bmf-dependencies",
+        "./skills/bmf-schedule",
+        "./skills/bmf-readiness",
+        "./skills/bmf-implement",
+        "./skills/bmf-validate",
+        "./skills/bmf-cutover",
+        "./skills/bmf-retire",
+        "./skills/bmf-pack-dotnet"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/schedule.schema.json",
+  "title": "BMF Schedule",
+  "description": "Deterministic scheduler output (bmf-schedule.mjs). The LLM supplies decomposition, dependencies, and estimates; this tool alone produces dates, waves, slack, and the critical path.",
+  "type": "object",
+  "required": ["mode", "generated_at", "tasks", "critical_path", "waves"],
+  "properties": {
+    "mode": { "type": "string", "enum": ["unlimited-capacity", "resource-constrained"] },
+    "scenario": { "type": "string", "description": "e.g. conservative | balanced | accelerated" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "start_date": { "type": "string", "format": "date", "description": "Program start; all dates derived from it" },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 },
+      "description": "Role → concurrent slots, e.g. {\"backend-developer\": 4, \"qa-engineer\": 2}"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start_day", "end_day"],
+        "properties": {
+          "id": { "type": "string" },
+          "start_day": { "type": "integer", "minimum": 0, "description": "Working-day offset from program start" },
+          "end_day": { "type": "integer", "minimum": 0 },
+          "duration_days": { "type": "number" },
+          "slack_days": { "type": "number" },
+          "on_critical_path": { "type": "boolean" },
+          "wave": { "type": "string", "pattern": "^W[0-9]+$" },
+          "epic": { "type": "string" }
+        }
+      }
+    },
+    "critical_path": { "type": "array", "items": { "type": "string" } },
+    "total_duration_days": { "type": "number" },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start_day", "end_day"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^W[0-9]+$" },
+          "start_day": { "type": "integer" },
+          "end_day": { "type": "integer" },
+          "milestone_day": { "type": "integer" }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["level", "code", "message"],
+        "properties": {
+          "level": { "type": "string", "enum": ["error", "warning", "info"] },
+          "code": { "type": "string", "description": "e.g. CYCLE, BACKWARD_DEP, EPIC_SPLIT, AVOIDABLE_SERIALIZATION, IDLE_RESOURCE, FOUNDATION_ORDER" },
+          "message": { "type": "string" },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

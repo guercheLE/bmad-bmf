@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/gate.schema.json",
+  "title": "BMF Gate Result",
+  "description": "Persisted result of a phase gate. FAIL blocks the transition; CONCERNS requires explicit acknowledgment recorded here.",
+  "type": "object",
+  "required": ["id", "gate", "phase", "status", "evaluated_at"],
+  "properties": {
+    "id": { "type": "string", "description": "e.g. ARCH-GATE-01 (unique per evaluation)" },
+    "gate": {
+      "type": "string",
+      "enum": ["RECON", "CHARACTERIZATION", "STRATEGY", "ARCHITECTURE", "BOUNDARY", "BACKLOG",
+               "DEPENDENCY", "SCHEDULE", "READINESS", "IMPLEMENTATION", "VALIDATION", "MILESTONE", "RETIREMENT"]
+    },
+    "phase": { "type": "string" },
+    "status": { "type": "string", "enum": ["PASS", "CONCERNS", "FAIL"] },
+    "findings": { "type": "array", "items": { "type": "string" } },
+    "blocking_findings": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "approved_artifacts": { "type": "array", "items": { "type": "string" } },
+    "concerns_acknowledged_by": { "type": "string", "description": "Required when status is CONCERNS and the transition proceeds" },
+    "evaluated_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

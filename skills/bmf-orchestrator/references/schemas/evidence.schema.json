@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/evidence.schema.json",
+  "title": "BMF Evidence",
+  "description": "A provenance-bearing observation about the legacy system. Every plan-influencing claim traces to evidence (see epistemics.md).",
+  "type": "object",
+  "required": ["id", "type", "claim", "confidence", "observed"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^EVID-[0-9]+$" },
+    "type": {
+      "type": "string",
+      "enum": ["source-reference", "config-reference", "markup-reference", "sql-reference",
+               "build-reference", "git-history", "test-reference", "runtime-observation", "tool-output"]
+    },
+    "claim": { "type": "string" },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "observed": { "type": "boolean", "description": "true = directly observed (FACT); false = inferred" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string" },
+        "lines": { "type": "string", "pattern": "^[0-9]+(-[0-9]+)?$" },
+        "tool": { "type": "string", "description": "Deterministic tool that produced this, if any" }
+      },
+      "additionalProperties": false
+    },
+    "redactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "description": "e.g. connection-string-credential, api-key" },
+          "location": { "type": "string" }
+        }
+      },
+      "description": "Secrets found near this evidence; values are never stored"
+    }
+  },
+  "additionalProperties": false
+}

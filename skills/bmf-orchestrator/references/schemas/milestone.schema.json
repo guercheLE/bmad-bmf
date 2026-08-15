@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/milestone.schema.json",
+  "title": "BMF Wave Milestone",
+  "description": "The transactional barrier closing a wave. Validation activities may run in parallel; the milestone decision is sequential: OPEN → VALIDATING → PASS|FAIL → CLOSED. Only CLOSED activates the next wave.",
+  "type": "object",
+  "required": ["id", "wave", "state", "required_checks"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^M[0-9]+$" },
+    "wave": { "type": "string", "pattern": "^W[0-9]+$" },
+    "state": { "type": "string", "enum": ["OPEN", "VALIDATING", "PASS", "FAIL", "CLOSED"] },
+    "required_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "all-epic-tasks-complete", "automated-tests-passing", "characterization-differential-passing",
+          "integration-tests-passing", "migration-validation-complete", "observability-validated",
+          "rollback-procedure-validated", "production-deployment-complete",
+          "post-deployment-verification-complete", "legacy-functionality-retired-or-disabled",
+          "no-blocking-defects", "data-reconciliation-complete", "performance-validated", "security-validated"
+        ]
+      },
+      "minItems": 1
+    },
+    "check_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "status"],
+        "properties": {
+          "check": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "pass", "fail"] },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "decided_by": { "type": "string", "description": "Human approver where configured" }
+  },
+  "additionalProperties": false
+}

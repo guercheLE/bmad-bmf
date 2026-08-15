@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/artifact-ref.schema.json",
+  "title": "BMF Artifact Registry Entry",
+  "description": "Canonical registry entry for a persisted artifact. Identity is the stable id; file/line location is generated metadata (see artifact-protocol.md).",
+  "type": "object",
+  "required": ["id", "type", "version", "status", "location", "producer", "created_at"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ART-[A-Z]+-[0-9]+$" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "evidence", "system-model", "capability-map", "capability", "boundary",
+        "architecture-decision", "architecture-option", "strategy", "characterization-plan",
+        "backlog-item", "dependency-graph", "wave-plan", "schedule", "gate-result",
+        "decision", "unknown", "assumption", "risk", "report", "migration-slice",
+        "retirement-plan", "cutover-record", "implementation", "test-result", "other"
+      ]
+    },
+    "version": { "type": "integer", "minimum": 1 },
+    "status": { "type": "string", "enum": ["draft", "review", "validated", "approved", "superseded"] },
+    "location": {
+      "type": "object",
+      "required": ["file", "start_line", "end_line"],
+      "properties": {
+        "file": { "type": "string", "description": "Path relative to bmf_output_folder" },
+        "start_line": { "type": "integer", "minimum": 1 },
+        "end_line": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "required": ["agent", "workflow"],
+      "properties": {
+        "agent": { "type": "string" },
+        "workflow": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of artifacts consumed to produce this one (provenance)"
+    },
+    "supersedes": { "type": "array", "items": { "type": "string", "pattern": "^ART-[A-Z]+-[0-9]+$" } },
+    "hash": { "type": "string", "description": "sha256 of the artifact slice content" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

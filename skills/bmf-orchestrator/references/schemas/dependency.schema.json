@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/dependency.schema.json",
+  "title": "BMF Dependency Edge",
+  "description": "A typed dependency edge in the migration DAG. Only hard-blocking types constrain the schedule. Forward-only invariant: wave(from) ≤ wave(to); if equal, epic(from) ≤ epic(to).",
+  "type": "object",
+  "required": ["from", "to", "type"],
+  "properties": {
+    "from": { "type": "string", "description": "Prerequisite item id" },
+    "to": { "type": "string", "description": "Dependent item id" },
+    "type": {
+      "type": "string",
+      "enum": ["HARD", "SOFT", "ORDERING", "TECHNICAL", "DATA", "BUSINESS", "ENVIRONMENT", "RELEASE", "MILESTONE", "DECISION"]
+    },
+    "blocking": {
+      "type": "boolean",
+      "description": "Whether this edge is a hard scheduling constraint. Defaults: HARD/TECHNICAL/DATA/ENVIRONMENT/MILESTONE/DECISION → true; SOFT/ORDERING(preferred)/BUSINESS/RELEASE → per planner"
+    },
+    "semantics": { "type": "string", "enum": ["BLOCKS", "PREFERRED_ORDER"], "default": "BLOCKS" },
+    "reason": { "type": "string" },
+    "evidence": { "type": "array", "items": { "type": "string", "pattern": "^EVID-[0-9]+$" } }
+  },
+  "additionalProperties": false
+}

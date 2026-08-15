@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guerchele/bmad-bmf/schemas/wave.schema.json",
+  "title": "BMF Migration Wave",
+  "description": "A sequential migration/release unit containing complete epics, ending in a mandatory milestone barrier. Wave 0 is always a Foundation wave of shared/enterprise enablers.",
+  "type": "object",
+  "required": ["id", "sequence", "name", "epics", "milestone"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^W[0-9]+$" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "name": { "type": "string", "description": "e.g. 'Foundation', 'Customer'" },
+    "kind": { "type": "string", "enum": ["foundation", "capability", "retirement"], "description": "W0 (and any pre-business waves) must be foundation" },
+    "epics": { "type": "array", "items": { "type": "string", "pattern": "^EPIC-[0-9]{3}$" }, "minItems": 1 },
+    "predecessor": { "type": "string", "pattern": "^W[0-9]+$" },
+    "gate": { "type": "string", "description": "Milestone gate id, e.g. WAVE-01-MILESTONE" },
+    "entry_criteria": { "type": "array", "items": { "type": "string" } },
+    "exit_criteria": { "type": "array", "items": { "type": "string" } },
+    "milestone": { "type": "string", "pattern": "^M[0-9]+$" },
+    "dependency_policy": {
+      "type": "string",
+      "enum": ["barrier"],
+      "default": "barrier",
+      "description": "Waves are sequential: finish(milestone of W_n) ≤ start(W_n+1). Parallelism exists inside waves, never across them."
+    }
+  },
+  "additionalProperties": false
+}
