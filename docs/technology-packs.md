@@ -53,13 +53,15 @@ A pack installs as an ordinary BMad skill — `bmf-pack-dotnet` per
 
 ```
 skills/bmf-pack-<name>/
-├── SKILL.md                              # short: what this pack covers, how it's triggered
-└── references/
-    ├── detection-signatures.md
-    ├── <domain>-patterns.md              # one or more, e.g. webforms-patterns.md,
-    │                                      # wcf-asmx-patterns.md, windows-service-patterns.md
-    ├── workload-mechanism-map.md
-    └── testcontainers-recipes.md         # extends the technology-neutral base, doesn't fork it
+├── SKILL.md                              # short: what this pack covers, routing per consumer phase
+└── references/                           # actual .NET pack layout (the reference example):
+    ├── detection.md                      # deterministic signatures → evidence (recon)
+    ├── migration-map.md                  # component mapping + ordering rules (strategy/architect)
+    ├── workload-mechanisms.md            # workload class → mechanism options (strategy/architect)
+    ├── wcf-asmx.md                       # high-risk domain depth (strategy/architect)
+    ├── hosting-deployment.md             # hosting/routing/coexistence options (architect)
+    ├── data-access.md                    # EF6→EF Core / ADO.NET / transactions (characterize/validate)
+    └── testing-recipes.md                # extends the technology-neutral base, doesn't fork it
 ```
 
 A pack skill carries **no gate** (`module-help.csv` phase column: `anytime`) — it is loaded

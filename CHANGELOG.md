@@ -3,6 +3,25 @@
 All notable changes to BMF (Brownfield Modernization Framework) are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com); versioning: [SemVer](https://semver.org).
 
+## [Unreleased]
+
+### Changed
+- Deepened the .NET Technology Pack (406 → 1,224 lines across 7 references): expanded
+  detection signatures (session-state modes, HttpModules/Handlers, WCF bindings incl. MSMQ,
+  EDMX, TransactionScope/MSDTC, SQL Agent/linked servers/Service Broker/CLR, GAC/COM/P-Invoke,
+  custom MSBuild, IIS pipeline), full component migration map with ordering rules and
+  mechanical-vs-semantic triage, workload classification signals + per-mechanism
+  durability/retry/licensing tables, and concrete testing recipes (net48 legacy-process
+  differential harness, WebForms `__VIEWSTATE`/`__EVENTVALIDATION` postback replay,
+  SQL Server engine behavior list, shadow-mode seams).
+
+### Added
+- Three new pack references for high-risk domains: `wcf-asmx.md` (CoreWCF/gRPC/REST
+  per-binding feasibility, contract preservation), `data-access.md` (EF6→EF Core behavioral
+  difference catalog mapped to differential tests, SqlClient encryption defaults, MSDTC
+  redesign options), `hosting-deployment.md` (IIS/ANCM/Kestrel/YARP strangler topologies,
+  machineKey → Data Protection shared key ring for auth-cookie coexistence).
+
 ## [0.1.0] — 2026-08-15
 
 Initial release.
